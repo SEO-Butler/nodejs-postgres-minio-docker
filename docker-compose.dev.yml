@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nodejs-postgres-minio-dev
+    ports:
+      - "3000:3000"     # Node.js API
+      - "9000:9000"     # MinIO API (exposed in dev)
+      - "9001:9001"     # MinIO Console
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      LOG_LEVEL: debug
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: app
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+      MINIO_ENDPOINT: http://localhost:9000
+      MINIO_BUCKET: uploads
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+volumes:
+  app-data:
+    driver: local

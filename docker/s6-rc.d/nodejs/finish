@@ -1,0 +1,6 @@
+#!/bin/sh
+# Restart container if nodejs exits with error
+if [ "$1" -ne 0 ]; then
+  echo "Node.js exited with code $1, stopping container"
+  exit 1
+fi

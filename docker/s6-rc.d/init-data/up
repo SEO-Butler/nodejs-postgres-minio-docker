@@ -1,0 +1,1 @@
+/bin/sh -c "mkdir -p /data/pg /data/minio /var/run/postgresql && chown -R postgres:postgres /data/pg /var/run/postgresql && chown -R appuser:appgroup /data/minio"

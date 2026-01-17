@@ -1,0 +1,46 @@
+# Git
+.git
+.gitignore
+
+# Dependencies
+node_modules
+
+# Build output
+dist
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test
+coverage
+.nyc_output
+
+# Spec documents (not needed in container)
+spec/
+PRD.md
+
+# Docker
+docker-compose*.yml
+.dockerignore
+
+# Development
+tests/
+vitest.config.ts
+*.md
+!README.md

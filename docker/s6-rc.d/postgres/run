@@ -1,0 +1,27 @@
+#!/bin/sh
+exec 2>&1
+
+# Initialize database if needed
+if [ ! -f /data/pg/PG_VERSION ]; then
+    echo "Initializing PostgreSQL database..."
+    chown -R postgres:postgres /data/pg
+    su - postgres -c "/usr/lib/postgresql/16/bin/initdb -D /data/pg"
+fi
+
+echo "Starting PostgreSQL..."
+
+# Start a background process to notify s6 when postgres is ready
+(
+    while ! /usr/lib/postgresql/16/bin/pg_isready -h /var/run/postgresql -q; do
+        sleep 0.5
+    done
+    echo "PostgreSQL is ready"
+    # Notify s6 via fd 3
+    echo >&3
+) &
+
+exec su - postgres -c "/usr/lib/postgresql/16/bin/postgres \
+    -D /data/pg \
+    -c config_file=/etc/postgresql.conf \
+    -c hba_file=/etc/pg_hba.conf \
+    -c unix_socket_directories=/var/run/postgresql"

@@ -1,0 +1,6 @@
+#!/bin/sh
+exec 2>&1
+
+echo "Starting Node.js application..."
+cd /app
+exec su - appuser -c "cd /app && /usr/local/bin/node dist/index.js"
